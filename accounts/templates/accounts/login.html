@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | PetRescue</title>
+</head>
+<body style="
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#d4fc79,#96e6a1);
+    font-family:Arial, Helvetica, sans-serif;
+">
+
+    <div style="
+        background:#ffffff;
+        width:400px;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    ">
+
+        <h2 style="
+            text-align:center;
+            margin-bottom:10px;
+            color:#28a745;
+        ">🐶 PetRescue</h2>
+
+        <p style="
+            text-align:center;
+            margin-bottom:20px;
+            color:#555;
+        ">Welcome back! Please login</p>
+
+        {% if error %}
+            <p style="
+                color:#d9534f;
+                text-align:center;
+                font-size:14px;
+            ">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label style="font-weight:bold;">Username</label>
+            <input type="text" name="username" required
+                style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    margin-bottom:15px;
+                    border-radius:8px;
+                    border:1px solid #ccc;
+                    outline:none;
+                ">
+
+            <label style="font-weight:bold;">Password</label>
+            <input type="password" name="password" required
+                style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    margin-bottom:20px;
+                    border-radius:8px;
+                    border:1px solid #ccc;
+                    outline:none;
+                ">
+
+            <button type="submit"
+                style="
+                    width:100%;
+                    padding:12px;
+                    background:#28a745;
+                    color:white;
+                    border:none;
+                    border-radius:25px;
+                    font-size:16px;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                Login
+            </button>
+        </form>
+
+        <p style="
+            text-align:center;
+            margin-top:15px;
+            font-size:14px;
+        ">
+            New user?
+            <a href="/signup/"
+               style="color:#28a745; text-decoration:none; font-weight:bold;">
+                Create an account
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>
