@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Pet</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input, textarea, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; }
+        .notification { border: 1px solid #ccc; padding: 5px; margin-bottom: 5px; border-radius: 5px; }
+        .unread { background: #e6f7ff; }
+        img { max-width: 150px; margin-top: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Edit Pet: {{ pet.name }}</h1>
+
+    <!-- Notifications -->
+    <div>
+        {% for n in notifications %}
+            <div class="notification {% if not n.is_read %}unread{% endif %}">
+                {{ n.message }} <br>
+                <small>{{ n.created_at|date:"d M Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p>No notifications.</p>
+        {% endfor %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="name">Pet Name</label>
+        <input type="text" name="name" id="name" value="{{ pet.name }}" required>
+
+        <label for="pet_type">Pet Type</label>
+        <select name="pet_type" id="pet_type" required>
+            <option value="Dog" {% if pet.pet_type == "Dog" %}selected{% endif %}>Dog</option>
+            <option value="Cat" {% if pet.pet_type == "Cat" %}selected{% endif %}>Cat</option>
+            <option value="Other" {% if pet.pet_type == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <label for="description">Description</label>
+        <textarea name="description" id="description" rows="4">{{ pet.description }}</textarea>
+
+        {% if pet.image %}
+            <p>Current Image:</p>
+            <img src="{{ pet.image.url }}" alt="{{ pet.name }}">
+        {% endif %}
+        <label for="image">Upload New Image</label>
+        <input type="file" name="image" id="image">
+
+        <button type="submit">Update Pet</button>
+    </form>
+
+    <br>
+    <a href="{% url 'pets:pet_list' %}" class="button">Back to Pet List</a>
+</body>
+</html>

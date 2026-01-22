@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Admin Home</h2>
+    <hr>
+
+    <!-- Admin Dashboard Button -->
+    <a href="/pets/admin-dashboard/" class="btn btn-warning mb-3">
+        Go to Admin Dashboard
+    </a>
+
+    <!-- Optional info -->
+    <p>Welcome, {{ user.username }}! Use the button above to access the Admin Dashboard.</p>
+
+</div>
+{% endblock %}

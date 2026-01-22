@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Adoption Requests</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #f2f2f2; }
+        a.button {
+            display: inline-block; padding: 5px 10px; margin-right: 5px;
+            background-color: #28a745; color: white; border-radius: 5px;
+            text-decoration: none;
+        }
+        a.reject { background-color: #dc3545; }
+        .notification { border: 1px solid #ccc; padding: 5px; margin-bottom: 5px; border-radius: 5px; }
+        .unread { background: #e6f7ff; }
+    </style>
+</head>
+<body>
+    <h1>Admin: Pet Adoption Requests</h1>
+
+    <!-- Notifications -->
+    <div>
+        {% for n in notifications %}
+            <div class="notification {% if not n.is_read %}unread{% endif %}">
+                {{ n.message }} <br>
+                <small>{{ n.created_at|date:"d M Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p>No notifications.</p>
+        {% endfor %}
+    </div>
+
+    {% if requests %}
+        <table>
+            <tr>
+                <th>Pet Name</th>
+                <th>Requested By</th>
+                <th>Status</th>
+                <th>Updated At</th>
+                <th>Actions</th>
+            </tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.pet.name }}</td>
+                <td>{{ r.user.username }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.updated_at|date:"d M Y H:i" }}</td>
+                <td>
+                    {% if r.status == 'Pending' %}
+                        <a href="{% url 'pets:approve_request' r.id %}" class="button">Approve</a>
+                        <a href="{% url 'pets:reject_request' r.id %}" class="button reject">Reject</a>
+                    {% else %}
+                        <span>{{ r.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No adoption requests yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'pets:pet_list' %}" class="button">Back to Home</a>
+</body>
+</html>

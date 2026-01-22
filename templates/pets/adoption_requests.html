@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Adoption Requests</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #f2f2f2; }
+        .notification { border: 1px solid #ccc; padding: 5px; margin-bottom: 5px; border-radius: 5px; }
+        .unread { background: #e6f7ff; }
+        a.button { display: inline-block; padding: 5px 10px; background: #007bff; color: white; border-radius: 5px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>My Adoption Requests</h1>
+
+    <!-- Notifications -->
+    <div>
+        {% for n in notifications %}
+            <div class="notification {% if not n.is_read %}unread{% endif %}">
+                {{ n.message }} <br>
+                <small>{{ n.created_at|date:"d M Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p>No notifications.</p>
+        {% endfor %}
+    </div>
+
+    {% if requests %}
+        <table>
+            <tr>
+                <th>Pet Name</th>
+                <th>Status</th>
+                <th>Updated At</th>
+            </tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.pet.name }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.updated_at|date:"d M Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>You have no adoption requests yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'pets:pet_list' %}" class="button">Back to Home</a>
+</body>
+</html>

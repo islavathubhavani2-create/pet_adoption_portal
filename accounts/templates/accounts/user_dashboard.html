@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+        h1 { color: #333; text-align: center; }
+        a { text-decoration: none; color: white; background: #007bff; padding: 8px 15px; border-radius: 5px; }
+        a:hover { background: #0056b3; }
+        .links { text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Welcome, {{ user.username }}!</h1>
+
+    <div class="links">
+        <a href="{% url 'pets:pet_list' %}">View Pets</a>
+        <a href="{% url 'accounts:adoption_requests' %}">My Adoption Requests</a>
+        {% if user.is_staff %}
+            <a href="{% url 'accounts:admin_dashboard' %}">Admin Dashboard</a>
+        {% endif %}
+        <a href="{% url 'accounts:logout' %}">Logout</a>
+    </div>
+</body>
+</html>

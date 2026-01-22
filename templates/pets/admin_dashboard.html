@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2>Admin Dashboard</h2>
+<hr>
+
+<h4>Total Pets: {{ total_pets }}</h4>
+<hr>
+
+<!-- Pending Pets -->
+<h5>Pending / Available Pets</h5>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for pet in pending_pets %}
+        <tr>
+            <td>{{ pet.name }}</td>
+            <td>{{ pet.pet_type }}</td>
+            <td>{{ pet.status }}</td>
+            <td>{{ pet.owner.username }}</td>
+            <td>
+                <!-- Example action buttons -->
+                <a href="{% url 'accounts:update_pet_status' pet.id 'ADOPTED' %}" class="btn btn-sm btn-success">Mark Adopted</a>
+                <a href="{% url 'accounts:update_pet_status' pet.id 'FOUND' %}" class="btn btn-sm btn-info">Mark Found</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5" class="text-center">No pending pets</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<!-- Adopted Pets -->
+<h5>Adopted Pets</h5>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Owner</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for pet in adopted_pets %}
+        <tr>
+            <td>{{ pet.name }}</td>
+            <td>{{ pet.pet_type }}</td>
+            <td>{{ pet.status }}</td>
+            <td>{{ pet.owner.username }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4" class="text-center">No adopted pets</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<!-- Lost Pets -->
+<h5>Lost Pets</h5>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Owner</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for pet in lost_pets %}
+        <tr>
+            <td>{{ pet.name }}</td>
+            <td>{{ pet.pet_type }}</td>
+            <td>{{ pet.status }}</td>
+            <td>{{ pet.owner.username }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4" class="text-center">No lost pets</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<!-- Found Pets -->
+<h5>Found Pets</h5>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Owner</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for pet in found_pets %}
+        <tr>
+            <td>{{ pet.name }}</td>
+            <td>{{ pet.pet_type }}</td>
+            <td>{{ pet.status }}</td>
+            <td>{{ pet.owner.username }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4" class="text-center">No found pets</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
